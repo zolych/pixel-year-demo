@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пиксельный год — Интерактивный подарок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
+</head>
+<body>
+  <!-- =================================================================== -->
+  <!-- ЭКРАН 1: СТАРТОВЫЙ ПОДАРОК                                          -->
+  <!-- =================================================================== -->
+  <section id="screen-gift" class="screen active">
+    <canvas id="gift-stars-canvas"></canvas>
+    <div id="gift-rays" class="gift-rays"></div>
+
+    <div id="gift-stage" class="gift-stage">
+      <button id="gift-box-btn" class="gift-box-btn" type="button" aria-label="Открыть подарок">
+        <canvas id="gift-box-canvas" width="220" height="220"></canvas>
+        <div id="gift-tag" class="gift-tag">
+          <span class="gift-tag-hole"></span>
+          <div id="gift-tag-text" class="gift-tag-text"></div>
+        </div>
+      </button>
+      <div id="gift-hint" class="gift-hint">нажми на подарок ✨</div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- ЭКРАН 2 & 3: ГЛАВНЫЙ ЭКРАН + ИНТЕРАКТИВНАЯ КАРТА ГОДА               -->
+  <!-- =================================================================== -->
+  <section id="screen-game" class="screen">
+    <canvas id="world-canvas"></canvas>
+
+    <!-- Заставка (поверх живой зимней карты) -->
+    <div id="title-overlay" class="title-overlay">
+      <div class="title-content">
+        <h1 id="title-names" class="title-names"></h1>
+        <p id="title-subtitle" class="title-subtitle"></p>
+        <div class="title-buttons">
+          <button id="btn-start" class="pixel-btn pixel-btn-gold pixel-btn-lg" type="button">
+            ▶ НАЧАТЬ
+          </button>
+          <button id="btn-lang-title" class="pixel-btn pixel-btn-light" type="button">
+            🌐 EN
+          </button>
+        </div>
+      </div>
+      <div id="title-status" class="title-status"></div>
+    </div>
+
+    <!-- Игровой HUD (появляется после «НАЧАТЬ») -->
+    <div id="hud-overlay" class="hud-overlay hidden">
+      <!-- Верхний левый блок: имена + список месяцев -->
+      <aside class="hud-left">
+        <div id="hud-couple" class="hud-panel hud-couple"></div>
+        <div class="hud-panel hud-months">
+          <div class="hud-months-header">
+            <span id="hud-months-label">МЕСЯЦЫ</span>
+            <span id="hud-months-count">0/12</span>
+          </div>
+          <div id="hud-months-grid" class="hud-months-grid"></div>
+        </div>
+      </aside>
+
+      <!-- Верхний правый блок: язык, звук, фуллскрин -->
+      <div class="hud-right">
+        <button id="btn-lang-hud" class="hud-icon-btn" type="button" title="Язык">EN</button>
+        <button id="btn-sound" class="hud-icon-btn" type="button" title="Звук">🔊</button>
+        <button id="btn-fullscreen" class="hud-icon-btn" type="button" title="На весь экран">⛶</button>
+      </div>
+
+      <!-- Заголовок пролёта по всей карте -->
+      <div id="flyover-title" class="flyover-title hidden"></div>
+
+      <!-- Нижняя кнопка действия -->
+      <div id="action-bar" class="action-bar">
+        <button id="btn-action" class="pixel-btn pixel-btn-gold pixel-btn-action" type="button">
+          ▶ В ПУТЬ: ЯНВАРЬ
+        </button>
+      </div>
+    </div>
+
+    <!-- Баннер главы (выезжает снизу при входе в месяц) -->
+    <div id="chapter-banner" class="chapter-banner hidden">
+      <div id="chapter-num" class="chapter-num">ГЛАВА 1</div>
+      <div id="chapter-name" class="chapter-name">ЯНВАРЬ</div>
+      <div id="chapter-sub" class="chapter-sub">Горячий шоколад в снегопад</div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- МОДАЛКА: КАЛЕНДАРЬ МЕСЯЦА                                           -->
+  <!-- =================================================================== -->
+  <div id="modal-calendar" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="calendar"></div>
+    <div class="calendar-card">
+      <div class="calendar-rings" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button id="btn-cal-close" class="pixel-close-btn" type="button" aria-label="Закрыть">✕</button>
+
+      <div class="calendar-header">
+        <div class="calendar-title-row">
+          <h2 id="cal-month-name" class="cal-month-name">ЯНВАРЬ</h2>
+          <span id="cal-year" class="cal-year">2026</span>
+        </div>
+        <p id="cal-subtitle" class="cal-subtitle"></p>
+      </div>
+
+      <!-- Плеер голосового (ГС) -->
+      <div id="cal-voice-slot" class="voice-slot hidden"></div>
+
+      <!-- Сетка календаря -->
+      <div class="calendar-weekdays" id="cal-weekdays"></div>
+      <div class="calendar-grid" id="cal-grid"></div>
+
+      <div class="calendar-footer">
+        <span id="cal-progress" class="cal-progress">нажми на день с фото</span>
+        <button id="btn-back-map" class="pixel-btn pixel-btn-gold" type="button">
+          НА КАРТУ ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- МОДАЛКА: ПОЛАРОИД (ФОТО И ВИДЕО)                                    -->
+  <!-- =================================================================== -->
+  <div id="modal-polaroid" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="polaroid"></div>
+
+    <div class="polaroid-wrap">
+      <button id="btn-pol-prev" class="polaroid-nav polaroid-prev hidden" type="button" aria-label="Предыдущее">◀</button>
+
+      <div class="polaroid-card">
+        <div class="polaroid-tape" aria-hidden="true"></div>
+        <button id="btn-pol-close" class="polaroid-close" type="button" aria-label="Закрыть">✕</button>
+
+        <div class="polaroid-media-col">
+          <div class="polaroid-media-frame">
+            <img id="pol-img" class="pol-media hidden" alt="Воспоминание" />
+            <video id="pol-video" class="pol-media hidden" playsinline loop></video>
+            <div id="pol-video-controls" class="pol-video-controls hidden">
+              <button id="btn-vid-play" class="vid-ctrl-btn" type="button" title="Пауза/Пуск">⏸</button>
+              <button id="btn-vid-mute" class="vid-ctrl-btn" type="button" title="Звук">🔊</button>
+            </div>
+          </div>
+          <button id="btn-pol-more" class="pol-more-pill hidden" type="button"></button>
+        </div>
+
+        <div class="polaroid-text-col">
+          <p id="pol-caption" class="pol-caption"></p>
+          <div class="pol-meta">
+            <span id="pol-date" class="pol-date"></span>
+            <span id="pol-counter" class="pol-counter"></span>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-pol-next" class="polaroid-nav polaroid-next hidden" type="button" aria-label="Следующее">▶</button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- МОДАЛКА: БЛОКИРОВКА ДО ДАТЫ («ЕЩЁ НЕ ВРЕМЯ...»)                     -->
+  <!-- =================================================================== -->
+  <div id="modal-lock" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="lock"></div>
+    <div class="lock-card">
+      <h2 id="lock-title" class="lock-title">ЕЩЁ НЕ ВРЕМЯ...</h2>
+      <p id="lock-body" class="lock-body"></p>
+      <div id="lock-countdown" class="lock-countdown">00 ДН 00:00:00</div>
+      <button id="btn-lock-ok" class="pixel-btn pixel-btn-light" type="button">ПОНЯТНО</button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ЭКРАН 4: ФИНАЛ (СЕРДЦЕ → СТАТИСТИКА → ПИСЬМО + ГС → ТИТРЫ)          -->
+  <!-- =================================================================== -->
+  <section id="screen-finale" class="screen">
+    <canvas id="finale-stars-canvas"></canvas>
+
+    <!-- 4а. Сердце из фотографий -->
+    <div id="finale-heart" class="finale-stage hidden">
+      <div id="heart-collage" class="heart-collage"></div>
+      <button id="btn-heart-next" class="finale-next-btn" type="button">ДАЛЬШЕ ▶</button>
+    </div>
+
+    <!-- 4б. Статистика года -->
+    <div id="finale-stats" class="finale-stage hidden">
+      <div id="stats-row" class="stats-row"></div>
+      <button id="btn-stats-next" class="finale-next-btn" type="button">ДАЛЬШЕ ▶</button>
+    </div>
+
+    <!-- 4в. Финальное письмо + ГС -->
+    <div id="finale-letter" class="finale-stage hidden">
+      <div class="letter-paper">
+        <h2 id="letter-title" class="letter-title"></h2>
+        <div id="letter-voice-slot" class="voice-slot hidden"></div>
+        <div id="letter-body" class="letter-body"></div>
+      </div>
+      <button id="btn-letter-next" class="finale-next-btn" type="button">ДАЛЬШЕ ▶</button>
+    </div>
+
+    <!-- 4г. Финальные титры -->
+    <div id="finale-credits" class="finale-stage hidden">
+      <div class="credits-viewport">
+        <div id="credits-crawl" class="credits-crawl"></div>
+      </div>
+      <div class="credits-actions">
+        <button id="btn-replay" class="pixel-btn pixel-btn-gold" type="button">↺ СНАЧАЛА</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Белый/тёмный переход между экранами -->
+  <div id="screen-flash" class="screen-flash"></div>
+
+  <script type="module" src="js/main.js?v=11"></script>
+</body>
+</html>

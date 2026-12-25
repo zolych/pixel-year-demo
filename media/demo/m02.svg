@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#701a75"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="90" cy="70" r="3" fill="#fff" opacity="0.7"/>
+  <circle cx="510" cy="80" r="3" fill="#fff" opacity="0.6"/>
+  <circle cx="240" cy="55" r="2.5" fill="#fff" opacity="0.8"/>
+  <circle cx="380" cy="90" r="2.5" fill="#fff" opacity="0.5"/>
+  
+    <rect x="70" y="130" width="460" height="320" rx="24" fill="#1e1b4b" stroke="#f59e0b" stroke-width="6"/>
+    <circle cx="220" cy="320" r="58" fill="#fef3c7"/><circle cx="220" cy="320" r="44" fill="#92400e"/>
+    <path d="M210 318 C210 308 220 308 220 316 C220 308 230 308 230 318 C230 328 220 336 220 336 C220 336 210 328 210 318 Z" fill="#fef3c7"/>
+    <circle cx="380" cy="320" r="58" fill="#fce7f3"/><circle cx="380" cy="320" r="44" fill="#78350f"/>
+    <path d="M370 318 C370 308 380 308 380 316 C380 308 390 308 390 318 C390 328 380 336 380 336 C380 336 370 328 370 318 Z" fill="#fbcfe8"/>
+    <path d="M210 230 Q220 205 210 185 M232 230 Q242 205 232 185" stroke="#fde68a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M370 230 Q380 205 370 185 M392 230 Q402 205 392 185" stroke="#fbcfe8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+  
+</svg>
